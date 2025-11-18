@@ -1,0 +1,50 @@
+/* Elimina los márgenes por defecto para que la imagen ocupe todo el espacio */
+:host {
+  display: block;
+  width: 100%;
+}
+
+.hero-container {
+  width: 100%;
+  height: 100vh; /* 100% de la altura de la ventana */
+  overflow: hidden; /* Esconde cualquier parte de la imagen que se desborde */
+}
+
+.hero-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Asegura que la imagen cubra todo el contenedor sin distorsionarse */
+}
+
+.description-container {
+  /* Centra el contenedor del texto y le da espacio */
+  max-width: 800px; /* Ancho máximo para el texto */
+  margin: 0 auto; /* Centra el bloque de texto */
+  padding: 4rem 2rem; /* Espaciado vertical y horizontal */
+  text-align: center; /* Centra el texto dentro del contenedor */
+}
+
+.description-container p {
+  /* Estilos del texto para que coincida con la imagen */
+  font-family: 'Helvetica Neue', 'Arial', sans-serif; /* Tipo de letra limpio y moderno */
+  font-size: 1.75rem; /* Tamaño de letra grande */
+  font-weight: 300; /* Letra delgada */
+  line-height: 1.6; /* Espacio entre líneas */
+  color: #666; /* Color de texto gris suave */
+  margin: 0;
+}
+
+/* Ajustes para pantallas más pequeñas */
+@media (max-width: 768px) {
+  .description-container {
+    padding: 3rem 1.5rem;
+  }
+
+  .description-container p {
+    font-size: 1.25rem; /* Reduce el tamaño del texto en móviles */
+  }
+  
+  .hero-container {
+    height: 50vh; /* Reduce la altura de la imagen en móviles */
+  }
+}

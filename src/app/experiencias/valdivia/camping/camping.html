@@ -1,0 +1,83 @@
+<div class="page-container">
+  <div class="image-container">
+    <img src="camping.jpg">
+  </div>
+  <div class="content-container">
+    <h1>Camping de Valdivia</h1>
+    <p>Vive una experiencia inolvidable acampando en medio de la selva Valdiviana y a las orillas del río Valdivia. En Lafken puedes venir a disfrutar de la naturaleza rodeado de bosque nativo y frutales para desconectar y descansar en la naturaleza. Nuestro espacio cuenta con sitios para carpas que están rodeados de naturaleza, con sombra natural, tranquilidad, acceso a baños con duchas caliente 24/7 y electricidad. Un espacio simple, natural y pet-friendly para desconectar y disfrutar al aire libre.</p>
+    <div class="button-container">
+      <a href="https://docs.google.com/forms/d/1QVRI7Mq1-ksPNY5kJGQZI392YmQAN4BuySkIeJ4Sbwk/viewform?edit_requested=true" target="_blank" class="reserve-button">Reserva Ahora</a>
+      <div class="secondary-buttons-container">
+        <button (click)="openModal()" class="secondary-button">Precios</button>
+        <button (click)="openRulesModal()" class="secondary-button">Reglamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (isModalOpen()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeModal()">X</button>
+      <h2>Precios y Políticas</h2>
+      <ul>
+        <li>Sitio para 2 adultos: $30.000</li>
+        <li>Adulto extra: $10.000</li>
+        <li>Niño (4 a 10 años): $7.000</li>
+        <li>0 a 3 años: gratis</li>
+      </ul>
+      <h3>Reservas</h3>
+      <ul>
+        <li>30% de abono para asegurar la fecha</li>
+        <li>El resto se paga al llegar</li>
+      </ul>
+      <h3>Políticas de cancelación:</h3>
+      <ul>
+        <li>+10 días: 100%</li>
+        <li>7 días: 70%</li>
+        <li>5 días: 50%</li>
+        <li>&lt;5 días: sin devolución</li>
+      </ul>
+      <p>(Para fechas como la Noche Valdiviana recomendamos reservar con anticipación.)</p>
+    </div>
+  </div>
+}
+
+@if (isRulesModalOpen()) {
+  <div class="modal-overlay" (click)="closeRulesModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeRulesModal()">X</button>
+      <h2>Reglamento del Camping</h2>
+      <h3>1. Check-in y Check-out</h3>
+      <ul>
+        <li>Check-in: Desde las 13:00 hasta las 21:00 hrs.</li>
+        <li>Llegadas después de las 21:00 hrs sin aviso tendrán un recargo de $5.000 o podrán no ser aceptadas según disponibilidad.</li>
+        <li>Check-out: Hasta las 12:00 hrs.</li>
+        <li>Salida después de las 12:00 hrs sin autorización generará un cobro adicional equivalente a media jornada.</li>
+      </ul>
+      <h3>2. Normas de Convivencia</h3>
+      <ul>
+        <li>Mantener respeto y buen trato con otros campistas y administradores.</li>
+        <li>Hora de siilencio entre 23:00 y 08:00 hrs.</li>
+        <li>La música en parlantes no bievenida ya que afecta la vida silvestre como también al resto de los campistas.</li>
+        <li>Prohibido conductas que afecten la tranquilidad del lugar: gritos, peleas, desorden o conductas riesgosas.</li>
+      </ul>
+      <h3>3. Uso de Espacios Comunes</h3>
+      <ul>
+        <li>Mantén siempre los espacios limpios y ordenados.</li>
+      </ul>
+      <h3>4. Fogatas y Uso de Fuego</h3>
+      <ul>
+        <li>Fogatas solo en zonas autorizadas, dependiendo de condiciones climáticas.</li>
+        <li>Está prohibido hacer fuego fuera de los lugares habilitados.</li>
+        <li>Apagar completamente el fuego antes de retirarse.</li>
+        <li>No botar cenizas en basureros comunes.</li>
+      </ul>
+      <h3>5. Basura y Reciclaje</h3>
+      <ul>
+        <li>Deposita la basura en los contenedores asignados.</li>
+        <li>No dejar restos de comida a la intemperie (atrae animales).</li>
+      </ul>
+    </div>
+  </div>
+}

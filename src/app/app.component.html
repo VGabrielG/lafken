@@ -1,0 +1,65 @@
+<header>
+  <nav>
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <img src="/logo.jpeg" alt="logo lafken">
+    </a>
+
+    <div class="menu-toggle" (click)="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" [class.open]="isMenuOpen()">
+      <li><a routerLink="/" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a></li>
+
+      <li class="dropdown">
+        <button class="dropbtn" (click)="toggleExperiencesMenu()">
+          Experiencias <i class="fas fa-chevron-down"></i>
+        </button>
+        @if (isExperiencesMenuOpen()) {
+          <div class="dropdown-content show">
+             <a routerLink="/experiencias/valdivia/camping" routerLinkActive="router-link-active" (click)="closeMenu()">Camping (Valdivia)</a>
+             <a routerLink="/experiencias/valdivia/rv-park" routerLinkActive="router-link-active" (click)="closeMenu()">RV Park (Valdivia)</a>
+             <a routerLink="/experiencias/valdivia/tinajas" routerLinkActive="router-link-active" (click)="closeMenu()">Tinajas (Valdivia)</a>
+             <a routerLink="/experiencias/cajon-del-maipo/glamping" routerLinkActive="router-link-active" (click)="closeMenu()">Glamping (Cajón del Maipo)</a>
+          </div>
+        }
+      </li>
+
+      <li><a routerLink="/about" routerLinkActive="router-link-active" (click)="closeMenu()">Nosotros</a></li>
+      <li><a routerLink="/contact" routerLinkActive="router-link-active" (click)="closeMenu()">Contáctanos</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+@if (isEmailModalOpen()) {
+  <app-email-modal (close)="closeEmailModal()" />
+}
+
+@if (!isContactPage()) {
+  <footer [class.footer-visible]="isFooterVisible()">
+    <div class="social-icons">
+      <div class="social-item">
+        <span>Síguenos</span>
+        <a href="https://www.instagram.com/lafken.chile/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <div class="social-item">
+        <span>Contáctanos</span>
+        <div class="contact-icons">
+          <a href="https://wa.me/56976006032" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a (click)="showEmail()" aria-label="Correo">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+}

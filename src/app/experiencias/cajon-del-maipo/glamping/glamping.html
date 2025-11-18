@@ -1,0 +1,36 @@
+<div class="page-container">
+  <div class="image-container">
+    <img src="proximamente.png">
+  </div>
+  <div class="content-container">
+    <h1>Glamping en el Cajón del Maipo</h1>
+    <p>Combina la emoción de acampar con el lujo y la comodidad de un hotel. Nuestro glamping en el Cajón del Maipo te ofrece una experiencia de conexión con la naturaleza sin sacrificar el confort.</p>
+    <div class="button-container">
+      <a href="https://docs.google.com/forms/u/0/d/1b0S4gRGnT-ibds4PLbMsh-Zwb3QhtlVPp0lxYyQQlLk/viewform?edit_requested=true" target="_blank" class="reserve-button">Reserva Ahora</a>
+      <div class="secondary-buttons-container">
+        <button (click)="openModal()" class="secondary-button">Precios</button>
+        <button (click)="openRulesModal()" class="secondary-button">Reglamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (isModalOpen()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeModal()">X</button>
+      <h2>Precios y Políticas</h2>
+      <p>Próximamente...</p>
+    </div>
+  </div>
+}
+
+@if (isRulesModalOpen()) {
+  <div class="modal-overlay" (click)="closeRulesModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeRulesModal()">X</button>
+      <h2>Reglamento del Glamping</h2>
+      <p>Próximamente...</p>
+    </div>
+  </div>
+}

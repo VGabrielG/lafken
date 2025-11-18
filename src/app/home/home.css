@@ -1,42 +1,165 @@
-/* Custom styles to integrate with Tailwind */
-body {
-    font-family: 'Inter', sans-serif;
-    overflow: hidden; /* Hide scrollbars caused by canvas */
-    /* Removed background-color from body */
-}
-#bg-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1; /* Place canvas behind content */
-}
-.content-container {
-    position: relative;
-    z-index: 1;
-    color: white; /* White text color */
-}
-/* Custom glassmorphism effect for buttons */
-.btn-glass {
-    background: rgba(30, 41, 59, 0.7); /* Dark semi-transparent background for buttons */
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white; /* White text color for buttons */
-    cursor: pointer; /* Add this line for the hand cursor */
+:host {
+  display: flex;
+  width: 100%;
 }
 
-/* Add simple fade-in animations with Tailwind classes */
-/* These are utility classes, actual animation is handled by JS */
-.animate-fade-in-down {
-  /* initial state before animation */
+/* Estilos para el contenedor principal del carrusel */
+.carousel-container {
+  flex-grow: 1;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Helvetica Neue', sans-serif;
+  height: 88vh; /* Aumenta la altura del carrusel */
 }
 
-.animate-fade-in-up {
-  /* initial state before animation */
+/* Estilo para cada diapositiva del carrusel */
+.carousel-slide {
+  width: 100%;
+  height: 100%;
+  position: relative;
 }
 
-.animate-fade-in {
-  /* initial state before animation */
+/* Capa de superposición oscura para mejorar la legibilidad del texto */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+  z-index: 1;
+}
+
+/* Estilo de la imagen del carrusel */
+.carousel-image {
+  object-fit: cover; /* Asegura que la imagen cubra todo el espacio sin distorsionarse */
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Contenido de texto superpuesto */
+.text-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideInUp 1s ease-out;
+}
+
+.text-content h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.text-content p {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Controles de navegación (flechas) */
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.3);
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 1rem;
+  border-radius: 50%;
+  z-index: 2;
+  width: 50px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+
+.carousel-control:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.carousel-control.prev {
+  left: 2rem;
+}
+
+.carousel-control.next {
+  right: 2rem;
+}
+
+.carousel-control i {
+  font-size: 1.5rem;
+}
+
+/* Indicadores de diapositivas (puntos) */
+.carousel-indicators {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.carousel-indicators button.active {
+  background-color: white;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translate(-50%, -40%); opacity: 0; }
+  to { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+/* Media queries para responsividad */
+@media (max-width: 768px) {
+  .text-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .text-content p {
+    font-size: 1.2rem;
+  }
+
+  .carousel-control {
+    width: 40px;
+    height: 40px;
+    padding: 0.5rem;
+  }
+
+  .carousel-control.prev {
+    left: 1rem;
+  }
+
+  .carousel-control.next {
+    right: 1rem;
+  }
 }

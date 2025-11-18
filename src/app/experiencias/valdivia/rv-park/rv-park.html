@@ -1,0 +1,37 @@
+<div class="page-container">
+  <div class="image-container">
+    <img src="rv.jpeg">
+  </div>
+  <div class="content-container">
+    <h1>RV Park en Valdivia</h1>
+    <p>Trae tu casa rodante, motorhome, camper o carpa de techo y estaciona en un espacio exclusivo con vista al río. Contamos amplios espacios, conexión eléctrica, agua y acceso a baños con duchas calientes 24/7.
+      Un lugar perfecto para disfrutar la experiencia valdiviana con comodidad y tranquilidad.</p>
+    <div class="button-container">
+      <a href="https://docs.google.com/forms/u/0/d/1MusXGPtD9yP3d5RQUOjxmumIV9s7go_Q62OoRDVZbE0/viewform?edit_requested=true" target="_blank" class="reserve-button">Reserva Ahora</a>
+      <div class="secondary-buttons-container">
+        <button (click)="openModal()" class="secondary-button">Precios</button>
+        <button (click)="openRulesModal()" class="secondary-button">Reglamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (isModalOpen()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeModal()">X</button>
+      <h2>Precios y Políticas</h2>
+      <p>Próximamente...</p>
+    </div>
+  </div>
+}
+
+@if (isRulesModalOpen()) {
+  <div class="modal-overlay" (click)="closeRulesModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeRulesModal()">X</button>
+      <h2>Reglamento del RV Park</h2>
+      <p>Próximamente...</p>
+    </div>
+  </div>
+}
