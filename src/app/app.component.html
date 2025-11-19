@@ -1,7 +1,7 @@
 <header>
   <nav>
     <a routerLink="/" class="logo" (click)="closeMenu()">
-      <img src="/logo.jpeg" alt="logo lafken">
+      <img src="/logo2.png" alt="logo lafken">
     </a>
 
     <div class="menu-toggle" (click)="toggleMenu()">
@@ -42,22 +42,51 @@
 
 @if (!isContactPage()) {
   <footer [class.footer-visible]="isFooterVisible()">
-    <div class="social-icons">
-      <div class="social-item">
-        <span>Síguenos</span>
-        <a href="https://www.instagram.com/lafken.chile/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <i class="fab fa-instagram"></i>
-        </a>
+    <div class="footer-content">
+      <div class="social-icons">
+        <div class="social-item">
+          <span>Síguenos</span>
+          <a href="https://www.instagram.com/lafken.chile/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+        <div class="social-item">
+          <span>Contáctanos</span>
+          <div class="contact-icons">
+            <a href="https://wa.me/56976006032" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a (click)="showEmail()" aria-label="Correo">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="social-item">
-        <span>Contáctanos</span>
-        <div class="contact-icons">
-          <a href="https://wa.me/56976006032" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-          </a>
-          <a (click)="showEmail()" aria-label="Correo">
-            <i class="fas fa-envelope"></i>
-          </a>
+      <div class="maps-section">
+        <div class="map-container">
+          <h3>Valdivia</h3>
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2190.285490980488!2d-73.34771120000001!3d-39.86072679999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9615f1002a797b85%3A0x3509b62f7285b821!2sLafken%20Camping%20%7C%20Casas%20rodantes%2C%20carpas%20y%20tinajas.!5e0!3m2!1ses-419!2scl!4v1716499335694!5m2!1ses-419!2scl"
+            width="300"
+            height="200"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="footer-separator"></div>
+        <div class="map-container">
+          <h3>Cajón del Maipo</h3>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.431839515601!2d-70.46436098479999!3d-33.58871001229654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDM1JzE5LjQiUyA3MMKwMjcnNDIuNCJX!5e0!3m2!1ses!2scl!4v1678886400000"
+            width="300"
+            height="200"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
         </div>
       </div>
     </div>

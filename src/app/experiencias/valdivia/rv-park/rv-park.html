@@ -3,6 +3,16 @@
     <img src="rv.jpeg">
   </div>
   <div class="content-container">
+    <div class="icon-container">
+      <a href="https://maps.app.goo.gl/vZMoeonE2T6j5amH7" target="_blank" title="Ubicación en Google Maps" class="icon-item">
+        <img src="ubicacion-logo.png" class="icon"/>
+        <p>Ubicación</p>
+      </a>
+      <a href="https://weather.com/es-CL/tiempo/10dias/l/252cabe299a47884e0dcd825358dc7010127cd56891dca876f9154b2138e6ff3" target="_blank" title="Clima en Valdivia" class="icon-item">
+        <img src="clima-valdivia.png" class="icon"/>
+        <p>Clima</p>
+      </a>
+    </div>
     <h1>RV Park en Valdivia</h1>
     <p>Trae tu casa rodante, motorhome, camper o carpa de techo y estaciona en un espacio exclusivo con vista al río. Contamos amplios espacios, conexión eléctrica, agua y acceso a baños con duchas calientes 24/7.
       Un lugar perfecto para disfrutar la experiencia valdiviana con comodidad y tranquilidad.</p>
@@ -21,7 +31,22 @@
     <div class="modal-content" (click)="$event.stopPropagation()">
       <button class="close-button" (click)="closeModal()">X</button>
       <h2>Precios y Políticas</h2>
-      <p>Próximamente...</p>
+      <ul>
+        <li>Adulto: $10.000</li>
+      </ul>
+      <h3>Reservas</h3>
+      <ul>
+        <li>30% de abono para asegurar la fecha</li>
+        <li>El resto se paga al llegar</li>
+      </ul>
+      <h3>Políticas de cancelación:</h3>
+      <ul>
+        <li>+10 días: 100%</li>
+        <li>7 días: 70%</li>
+        <li>5 días: 50%</li>
+        <li>&lt;5 días: sin devolución</li>
+      </ul>
+      <p>(Para fechas como la Noche Valdiviana recomendamos reservar con anticipación.)</p>
     </div>
   </div>
 }
@@ -31,7 +56,36 @@
     <div class="modal-content" (click)="$event.stopPropagation()">
       <button class="close-button" (click)="closeRulesModal()">X</button>
       <h2>Reglamento del RV Park</h2>
-      <p>Próximamente...</p>
+      <h3>1. Check-in y Check-out</h3>
+      <ul>
+        <li>Check-in: Desde las 13:00 hasta las 21:00 hrs.</li>
+        <li>Llegadas después de las 21:00 hrs sin aviso tendrán un recargo de $5.000 o podrán no ser aceptadas según disponibilidad.</li>
+        <li>Check-out: Hasta las 12:00 hrs.</li>
+        <li>Salida después de las 12:00 hrs sin autorización generará un cobro adicional equivalente a media jornada.</li>
+      </ul>
+      <h3>2. Normas de Convivencia</h3>
+      <ul>
+        <li>Mantener respeto y buen trato con otros campistas y administradores.</li>
+        <li>Hora de siilencio entre 23:00 y 08:00 hrs.</li>
+        <li>La música en parlantes no bievenida ya que afecta la vida silvestre como también al resto de los campistas.</li>
+        <li>Prohibido conductas que afecten la tranquilidad del lugar: gritos, peleas, desorden o conductas riesgosas.</li>
+      </ul>
+      <h3>3. Uso de Espacios Comunes</h3>
+      <ul>
+        <li>Mantén siempre los espacios limpios y ordenados.</li>
+      </ul>
+      <h3>4. Fogatas y Uso de Fuego</h3>
+      <ul>
+        <li>Fogatas solo en zonas autorizadas, dependiendo de condiciones climáticas.</li>
+        <li>Está prohibido hacer fuego fuera de los lugares habilitados.</li>
+        <li>Apagar completamente el fuego antes de retirarse.</li>
+        <li>No botar cenizas en basureros comunes.</li>
+      </ul>
+      <h3>5. Basura y Reciclaje</h3>
+      <ul>
+        <li>Deposita la basura en los contenedores asignados.</li>
+        <li>No dejar restos de comida a la intemperie (atrae animales).</li>
+      </ul>
     </div>
   </div>
 }

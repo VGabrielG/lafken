@@ -3,6 +3,16 @@
     <img src="tina.jpeg">
   </div>
   <div class="content-container">
+    <div class="icon-container">
+      <a href="https://maps.app.goo.gl/vZMoeonE2T6j5amH7" target="_blank" title="Ubicación en Google Maps" class="icon-item">
+        <img src="ubicacion-logo.png" class="icon"/>
+        <p>Ubicación</p>
+      </a>
+      <a href="https://weather.com/es-CL/tiempo/10dias/l/252cabe299a47884e0dcd825358dc7010127cd56891dca876f9154b2138e6ff3" target="_blank" title="Clima en Valdivia" class="icon-item">
+        <img src="clima-valdivia.png" class="icon"/>
+        <p>Clima</p>
+      </a>
+    </div>
     <h1>Tinajas Calientes en Valdivia</h1>
     <p>Relájate y renueva tus energías en nuestras tinajas de agua caliente al aire libre. Una experiencia única para disfrutar solo, en pareja o con amigos, rodeado de la belleza del sur de Chile.</p>
     <div class="button-container">
@@ -29,8 +39,31 @@
   <div class="modal-overlay" (click)="closeRulesModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
       <button class="close-button" (click)="closeRulesModal()">X</button>
-      <h2>Reglamento de las Tinajas</h2>
-      <p>Próximamente...</p>
+      <h2>Reglamento de Uso – Tinajas de Agua Caliente</h2>
+      <h4>1. Normas de Seguridad</h4>
+      <ul>
+        <li>No está permitido ingresar a la tinaja en estado de ebriedad.</li>
+        <li>Los niños deben estar siempre acompañados por un adulto responsable.</li>
+        <li>Evita correr o hacer movimientos bruscos en el sector para prevenir accidentes.</li>
+        <li>No se recomienda sumergir la cabeza dentro del agua.</li>
+      </ul>
+      <h4>2. Cuidado y Limpieza</h4>
+      <ul>
+        <li>Se recomienda una ducha rápida antes de entrar para mantener el agua limpia.</li>
+        <li>No usar cremas, aceites, bloqueador ni productos corporales antes de ingresar.</li>
+        <li>Prohibido entrar con vasos o botellas de vidrio.</li>
+        <li>Mantén el espacio ordenado y respeta el entorno natural.</li>
+      </ul>
+      <h4>3. Responsabilidad del Huésped</h4>
+      <ul>
+        <li>Cualquier daño ocasionado a la tinaja o sus instalaciones tendrá un costo adicional.</li>
+        <li>Camping Lafken no se responsabiliza por pertenencias mojadas, perdidas o dañadas.</li>
+      </ul>
+      <h4>4. Condiciones Climáticas</h4>
+      <ul>
+        <li>En caso de lluvia fuerte o condiciones inseguras, la actividad podrá suspenderse.</li>
+        <li>Si esto ocurre, se reprogramará el servicio según disponibilidad.</li>
+      </ul>
     </div>
   </div>
 }

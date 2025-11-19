@@ -65,8 +65,8 @@ nav {
 .nav-links a:hover,
 .nav-links a.router-link-active,
 .dropbtn:hover {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #f0f0f0;
+  color: #333;
 }
 
 .menu-toggle {
@@ -121,29 +121,69 @@ nav {
 }
 
 .dropdown-content a:hover {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #f0f0f0;
+  color: #333;
 }
 
 footer {
   width: 100%;
   background-color: #2d2d2d;
-  padding: 2.5rem 0;
-  text-align: center;
+  padding: 2rem;
   transform: translateY(100%);
   transition: transform 0.4s ease-in-out;
   z-index: 999;
+  color: #a0a0a0;
 }
 
 footer.footer-visible {
   transform: translateY(0);
 }
 
+.footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 5rem; /* Increased gap */
+  flex-wrap: wrap;
+}
 
 .social-icons {
   display: flex;
   justify-content: center;
   gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.maps-section {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.map-container {
+  text-align: center;
+}
+
+.map-container h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-family: 'serif';
+}
+
+.map-container iframe {
+  border-radius: 8px;
+}
+
+.footer-separator {
+  width: 1px;
+  background-color: #555;
+  align-self: stretch;
 }
 
 .social-item {
@@ -180,6 +220,13 @@ footer.footer-visible {
     transform: scale(1.1);
 }
 
+
+@media (max-width: 1200px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
 
 @media (max-width: 768px) {
   nav {
@@ -246,5 +293,16 @@ footer.footer-visible {
   .dropdown-content a {
     padding: 1.5rem 1.5rem 1.5rem 2.5rem;
     font-size: 1rem;
+  }
+
+  .maps-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .footer-separator {
+    width: 80%;
+    height: 1px;
   }
 }
